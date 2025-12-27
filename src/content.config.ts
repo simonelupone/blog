@@ -6,17 +6,16 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 // Define a `loader` and `schema` for each collection
 const blog = defineCollection({
-    loader: glob({ pattern: '**/[^_]*.md', base: "./src/blog" }),
+    loader: glob({ pattern: '**/[^_]*.md', base: "./blog" }),
     schema: z.object({
       title: z.string(),
-      pubDate: z.date(),
-      description: z.string(),
-      author: z.string(),
+      date: z.date(),
       image: z.object({
         url: z.string(),
         alt: z.string()
-      }),
-      tags: z.array(z.string())
+      }).optional(),
+      categories: z.array(z.string()).optional(),
+      tags: z.array(z.string()).optional(),
     })
 });
 // Export a single `collections` object to register your collection(s)

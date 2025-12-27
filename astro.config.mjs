@@ -1,9 +1,17 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
-import preact from '@astrojs/preact';
+import preact from "@astrojs/preact";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [preact()]
+  vite: {
+    server: {
+      watch: {
+        // Ignora la cartella che contiene i post 
+        ignored: ["**/blog/blog/**"],
+      },
+    },
+  },
+  integrations: [preact()],
 });
