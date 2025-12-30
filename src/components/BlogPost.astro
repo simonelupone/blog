@@ -1,7 +1,32 @@
 ---
-const { url, title } = Astro.props;
+import { Image } from "astro:assets";
+
+const { post } = Astro.props;
+const { title, image, date } = post.data;
+// console.log(post.data);
 ---
 
-<li>
-  <a href={url}>{title}</a>
-</li>
+<a href={`/posts/${post.id}`} aria-label={`Leggi ${title}`} class="post">
+  {
+    image && (
+      <div>
+        <figure>
+          <Image src={image?.url} alt={`immagine di copertina per ${title}`} />
+        </figure>
+      </div>
+    )
+  }
+  <div>
+    {title}
+  </div>
+  <p>{date.toLocaleDateString()}</p>
+</a>
+
+<style>
+  .post {
+    width: 22%;
+    margin: 4px;
+    border: 1px solid black;
+    border-radius: 10px;
+  }
+</style>

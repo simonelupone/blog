@@ -1,0 +1,45 @@
+---
+import BlogPost from "@/components/BlogPost.astro";
+import Pagination from "@/components/Pagination.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getAllPosts } from "@/scripts/blogUtils";
+import type { Page, GetStaticPaths } from "astro";
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getAllPosts();
+
+  return paginate(posts, { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page };
+const pageTitle = "HarDoctor News Blog";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <CardGrid>
+    {
+      page.data.map((post: any) => (
+        <Card title="">
+          <BlogPost post={post} />
+        </Card>
+      ))
+    }
+  </CardGrid>
+  <!-- <div class="post-container"></div> -->
+  <!-- Pagination -->
+  <Pagination
+    prevUrl={page.url.prev}
+    currPage={page.currentPage}
+    nextUrl={page.url.next}
+    lastPage={page.size}
+  />
+</BaseLayout>
+
+<style>
+  .post-container {
+    display: flex;
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { Icon } from "astro-icon/components";
+import { LinkButton } from "@astrojs/starlight/components";
+interface Props {
+  prevUrl?: string;
+  currPage: number;
+  nextUrl?: string;
+  lastPage: number;
+}
+
+const { prevUrl, currPage, nextUrl, lastPage } = Astro.props as Props;
+---
+
+{
+  (prevUrl || nextUrl) && (
+    <nav aria-label="navigazione tra le pagine del blog">
+      <div class="btn-group flex w-full justify-between py-3 md:py-4">
+        {prevUrl && (
+          //   <button aria-label="pagina precedente">
+          //     <a href={prevUrl}>
+          //       <Icon name="left-caret" />
+          //     </a>
+          //   </button>
+          <LinkButton
+            href={prevUrl}
+            icon="left-caret"
+            iconPlacement="start"
+            aria-label="pagina precedente"
+          />
+        )}
+        {!prevUrl && (
+          <button disabled aria-label="nessuna pagina precedente">
+            <a href={prevUrl}>
+              {/* <Icon name="left-caret" /> */}
+              prev
+            </a>
+          </button>
+        )}
+
+        <button disabled aria-label="pagina attuale">
+          {currPage.toString()}
+        </button>
+
+        {nextUrl && (
+          <button aria-label="pagina successiva">
+            <a href={nextUrl}>
+              {/* <Icon name="left-caret" /> */}
+              succ
+            </a>
+          </button>
+        )}
+
+        {!nextUrl && (
+          <button disabled aria-label="nessuna pagina successiva">
+            <a href={nextUrl}>
+              {/* <Icon name="left-caret" /> */}
+              succ
+            </a>
+          </button>
+        )}
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .btn-group {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 10px;
+  }
+</style>

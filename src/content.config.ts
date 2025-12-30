@@ -6,13 +6,13 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 // Define a `loader` and `schema` for each collection
 const blog = defineCollection({
-    loader: glob({ pattern: '**/[^_]*.md', base: "./blog" }),
-    schema: z.object({
+    loader: glob({ pattern: '**/[^_]*.md', base: "./src/blog" }),
+    schema: ({image}) => z.object({
       title: z.string(),
       date: z.date(),
       image: z.object({
-        url: z.string(),
-        alt: z.string()
+        url: image().optional(),
+        alt: z.string().optional()
       }).optional(),
       categories: z.array(z.string()).optional(),
       tags: z.array(z.string()).optional(),

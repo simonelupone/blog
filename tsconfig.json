@@ -8,7 +8,13 @@
     "dist"
   ],
   "compilerOptions": {
+    "strictNullChecks": true,
+		"allowJs": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "preact"
+    "jsxImportSource": "preact",
+    "baseUrl": ".",
+		"paths": {
+      "@/*": ["src/*"]
+		}
   }
 }
